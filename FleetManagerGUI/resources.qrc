@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/styles">
+        <file>dark_theme.qss</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <!-- Add your icon files here if needed -->
+    </qresource>
+</RCC>

@@ -1,91 +1,46 @@
 #ifndef VEHICULE_H
 #define VEHICULE_H
 
-#include <string>
-#include <vector>
+#include <QString>
+#include <QDateTime>
 
-using namespace std;
-
-class Vehicule {
-protected:
-    string marque;
-    string modele;
-    int annee;
-
+class Vehicule
+{
 public:
-    Vehicule(string m, string mod, int a) : marque(m), modele(mod), annee(a) {}
-    virtual ~Vehicule() {}
-
-    string getMarque() const { return marque; }
-    string getModele() const { return modele; }
-    int getAnnee() const { return annee; }
-
-    virtual string getType() const = 0;
-    virtual string getDetails() const = 0;
-    virtual string getDisplayText() const = 0;
-};
-
-class Voiture : public Vehicule {
-private:
-    int nombrePortes;
-
-public:
-    Voiture(string m, string mod, int a, int portes) 
-        : Vehicule(m, mod, a), nombrePortes(portes) {}
-
-    string getType() const override { return "VOITURE"; }
+    Vehicule();
+    Vehicule(const QString &name, const QString &model, const QString &licensePlate,
+             int year, const QString &status, int mileage, const QString &driver,
+             const QString &dateAdded = "");
     
-    int getNombrePortes() const { return nombrePortes; }
+    // Getters
+    QString getName() const { return m_name; }
+    QString getModel() const { return m_model; }
+    QString getLicensePlate() const { return m_licensePlate; }
+    int getYear() const { return m_year; }
+    QString getStatus() const { return m_status; }
+    int getMileage() const { return m_mileage; }
+    QString getDriver() const { return m_driver; }
+    QString getDateAdded() const { return m_dateAdded; }
     
-    string getDetails() const override {
-        return "Portes: " + to_string(nombrePortes);
-    }
-
-    string getDisplayText() const override {
-        return "[ EMSI-AUTO ] " + marque + " " + modele + " (" + to_string(annee) + ") | Portes: " + to_string(nombrePortes);
-    }
-};
-
-class Moto : public Vehicule {
-private:
-    int cylindree;
-
-public:
-    Moto(string m, string mod, int a, int cc) 
-        : Vehicule(m, mod, a), cylindree(cc) {}
-
-    string getType() const override { return "MOTO"; }
+    // Setters
+    void setName(const QString &name) { m_name = name; }
+    void setModel(const QString &model) { m_model = model; }
+    void setLicensePlate(const QString &licensePlate) { m_licensePlate = licensePlate; }
+    void setYear(int year) { m_year = year; }
+    void setStatus(const QString &status) { m_status = status; }
+    void setMileage(int mileage) { m_mileage = mileage; }
+    void setDriver(const QString &driver) { m_driver = driver; }
+    void setDateAdded(const QString &dateAdded) { m_dateAdded = dateAdded; }
     
-    int getCylindree() const { return cylindree; }
-    
-    string getDetails() const override {
-        return "Moteur: " + to_string(cylindree) + "cc";
-    }
-
-    string getDisplayText() const override {
-        return "[ EMSI-MOTO ] " + marque + " " + modele + " (" + to_string(annee) + ") | Moteur: " + to_string(cylindree) + "cc";
-    }
-};
-
-class Camion : public Vehicule {
-private:
-    double tonnage;
-
-public:
-    Camion(string m, string mod, int a, double t) 
-        : Vehicule(m, mod, a), tonnage(t) {}
-
-    string getType() const override { return "CAMION"; }
-    
-    double getTonnage() const { return tonnage; }
-    
-    string getDetails() const override {
-        return "Charge Max: " + to_string(tonnage) + "T";
-    }
-
-    string getDisplayText() const override {
-        return "[ LOGISTIQUE] " + marque + " " + modele + " (" + to_string(annee) + ") | Charge Max: " + to_string(tonnage) + "T";
-    }
+ private:
+    QString m_name;
+    QString m_model;
+    QString m_licensePlate;
+    int m_year;
+    QString m_status;
+    int m_mileage;
+    QString m_driver;
+    QString m_dateAdded;
 };
 
 #endif // VEHICULE_H
