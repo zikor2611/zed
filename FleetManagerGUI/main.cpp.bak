@@ -1,0 +1,21 @@
+#include <QApplication>
+#include <QFile>
+#include <QTextStream>
+#include "mainwindow.h"
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
+    QFile styleSheetFile("c:/Users/zikor/OneDrive/Bureau/fleet_manager_project/FleetManagerGUI/style.qss");
+    if (styleSheetFile.open(QFile::ReadOnly | QFile::Text)) {
+        QTextStream stream(&styleSheetFile);
+        QString styleSheet = stream.readAll();
+        app.setStyleSheet(styleSheet);
+        styleSheetFile.close();
+    }
+
+    MainWindow window;
+    window.show();
+
+    return app.exec();
+}

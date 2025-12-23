@@ -1,0 +1,53 @@
+/* Basic Styles */
+QMainWindow {
+    background-color: #f0f0f0; /* Light gray background */
+}
+
+QTabWidget::pane {
+    border: 1px solid #c4c4c4; /* Light border for the tab content area */
+    background-color: #ffffff; /* White background for tab content */
+}
+
+QTabWidget::tab-bar {
+    left: 5px; /* Move entire tab bar a bit to the right */
+}
+
+QTabBar::tab {
+    background: #e1e1e1; /* Light gray for inactive tabs */
+    border: 1px solid #c4c4c4;
+    border-bottom-color: #c2c7cb; /* Shadow to make it look raised */
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    min-width: 8ex;
+    padding: 8px 12px; /* Ample padding */
+    margin-right: 2px; /* Space between tabs */
+}
+
+QTabBar::tab:selected, QTabBar::tab:hover {
+    background: #ffffff; /* White for selected/hovered tabs */
+    color: #333333; /* Darker text for readability */
+}
+
+QTabBar::tab:selected {
+    border-color: #c4c4c4;
+    border-bottom-color: #ffffff; /* Make selected tab appear connected to content */
+}
+
+QLabel {
+    color: #333333; /* Dark gray for labels */
+    font-size: 14px;
+    padding: 5px;
+}
+
+QPushButton {
+    background-color: #007bff; /* Blue for primary action buttons */
+    color: white;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 14px;
+    border: none;
+}
+
+QPushButton:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
